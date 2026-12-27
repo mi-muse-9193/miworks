@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mi works · AI 影像作品集</title>
+<meta name="description" content="mi 的 AI 影像作品集：晨光穿雾·江南水乡、雪街归灶、烟雨漓江、黄山云海日出。">
+<style>
+  :root{
+    --bg:#050607; --panel:#0c0e10; --ink:#f2ecdf; --muted:#a8a49a;
+    --gold:#d9a441; --line:rgba(242,236,223,.16);
+    --serif:"Noto Serif SC","Songti SC","STSong",serif;
+    --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.7}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .topbar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;
+    padding:.9rem clamp(1.1rem,5vw,3.5rem);font-family:var(--sans);font-size:.82rem;letter-spacing:.18em;
+    background:linear-gradient(to bottom,rgba(5,6,7,.82),transparent)}
+  .topbar b{font-family:var(--serif);font-size:1rem;letter-spacing:.08em}
+  .topbar b span{color:var(--gold)}
+  .topbar a{text-decoration:none;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
+  .topbar a:hover{color:var(--ink)}
+  header{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+  header>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  header .shade{position:absolute;inset:0;background:
+    linear-gradient(to top,rgba(5,6,7,.97) 4%,rgba(5,6,7,.25) 48%,rgba(5,6,7,.18)),
+    linear-gradient(to right,rgba(5,6,7,.55),transparent 55%)}
+  .hero{position:relative;width:100%;padding:0 clamp(1.1rem,6vw,5rem) clamp(2.2rem,7vh,4.5rem)}
+  .kicker{font-family:var(--sans);font-size:.78rem;letter-spacing:.42em;color:var(--gold)}
+  h1{font-size:clamp(3.4rem,11vw,7.5rem);line-height:1.05;font-weight:600;letter-spacing:.02em;margin:.35rem 0 .6rem}
+  h1 span{color:var(--gold)}
+  .sub{font-size:clamp(1.05rem,2.6vw,1.35rem);color:#e6dfd0}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:1.6rem;padding-top:1.1rem;border-top:1px solid var(--line);
+    font-family:var(--sans);font-size:.85rem;color:var(--muted);letter-spacing:.08em}
+  .hero-meta b{color:var(--ink);font-size:1.05rem;margin-right:.35rem}
+  .cta{display:inline-flex;align-items:center;min-height:48px;margin-top:1.4rem;padding:.65rem 1.5rem;
+    border:1px solid var(--gold);border-radius:999px;color:var(--gold);text-decoration:none;
+    font-family:var(--sans);font-size:.92rem;letter-spacing:.14em;transition:background .25s,color .25s}
+  .cta:hover{background:var(--gold);color:#171106}
+  main{max-width:1240px;margin:0 auto;padding:clamp(3rem,8vh,5.5rem) clamp(1.1rem,5vw,3.5rem) 4.5rem}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:2.6rem}
+  h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:.28em;font-weight:600}
+  .section-head p{font-family:var(--sans);color:var(--muted);font-size:.85rem;letter-spacing:.1em}
+  .film{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(1.2rem,4vw,3.5rem);align-items:center;
+    padding:clamp(1.8rem,5vh,3rem) 0;border-top:1px solid var(--line)}
+  .film:nth-of-type(even){grid-template-columns:1fr 1.55fr}
+  .film:nth-of-type(even) .screen{order:2}
+  .screen{position:relative}
+  .screen video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;border-radius:6px}
+  .num{font-family:var(--sans);font-size:.8rem;letter-spacing:.4em;color:var(--gold)}
+  .film h3{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:600;margin:.45rem 0 .6rem}
+  .film .desc{color:var(--muted);font-size:1rem;max-width:34em}
+  .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem;font-family:var(--sans)}
+  .tag{border:1px solid var(--line);border-radius:999px;padding:.22rem .8rem;font-size:.78rem;color:var(--muted);letter-spacing:.08em}
+  footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;
+    padding:2.4rem 1rem;font-family:var(--sans);font-size:.85rem;letter-spacing:.1em}
+  @media (max-width:760px){
+    .film,.film:nth-of-type(even){grid-template-columns:1fr;gap:1.1rem}
+    .film:nth-of-type(even) .screen{order:0}
+    .section-head p{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .cta{transition:none}
+  }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="主导航">
+  <b>mi <span>works</span></b>
+  <span style="display:flex;gap:1.6rem">
+    <a href="#works">作 品 ↓</a>
+    <a href="gallery.html">图 库</a>
+  </span>
+</nav>
+<header>
+  <img src="posters/jiangnan.jpg" alt="晨光穿雾·江南水乡：乌篷船穿过石拱桥">
+  <div class="shade"></div>
+  <div class="hero">
+    <p class="kicker">AI 影 像 作 品 集</p>
+    <h1>mi <span>works</span></h1>
+    <p class="sub">一句话，一个世界。</p>
+    <a class="cta" href="#works">观看作品</a>
+    <a class="cta" href="gallery.html" style="margin-left:.7rem">进入图库</a>
+    <div class="hero-meta">
+      <span><b>11</b>部短片</span>
+      <span><b>380</b>秒影像</span>
+      <span><b>6</b>张图片</span>
+      <span>导演引擎 × 长视频引擎</span>
+    </div>
+  </div>
+</header>
+<main id="works">
+  <div class="section-head">
+    <h2>作 品</h2>
+    <p>2026 · 精选短片</p>
+  </div>
+
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/jiangnan.jpg" src="videos/jiangnan.mp4" aria-label="播放《晨光穿雾·江南水乡》"></video>
+    </div>
+    <div>
+      <p class="num">01</p>
+      <h3>晨光穿雾 · 江南水乡</h3>
+      <p class="desc">乌篷船穿过石拱桥，晨雾里有人撑伞等在桥头。</p>
+      <p class="tags"><span class="tag">30 秒</span><span class="tag">质量模式</span><span class="tag">风景叙事</span></p>
+    </div>
+  </article>
+
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/xuejie.jpg" src="videos/xuejie-guizao.mp4" aria-label="播放《雪街归灶》"></video>
+    </div>
+    <div>
+      <p class="num">02</p>
+      <h3>雪街归灶</h3>
+      <p class="desc">雪夜归家，灶火重新亮起来——第一部走完双引擎全流程的片子。</p>
+      <p class="tags"><span class="tag">30 秒</span><span class="tag">叙事短片</span><span class="tag">双引擎</span></p>
+    </div>
+  </article>
+
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/lijiang.jpg" src="videos/lijiang.mp4" aria-label="播放《烟雨漓江》"></video>
+    </div>
+    <div>
+      <p class="num">03</p>
+      <h3>烟雨漓江</h3>
+      <p class="desc">竹筏、渔翁与三只鸬鹚，雾从峰林间漫过来。</p>
+      <p class="tags"><span class="tag">10 秒</span><span class="tag">风景</span></p>
+    </div>
+  </article>
+
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/huangshan.jpg" src="videos/huangshan.mp4" aria-label="播放《黄山云海日出》"></video>
+    </div>
+    <div>
+      <p class="num">04</p>
+      <h3>黄山云海日出</h3>
+      <p class="desc">奇松立在云海边，太阳升起，金光铺满云层。</p>
+      <p class="tags"><span class="tag">10 秒</span><span class="tag">风景</span></p>
+    </div>
+  </article>
+
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/onetake.jpg" src="videos/jiangnan-onetake.mp4" aria-label="播放《穿阁入雾》"></video>
+    </div>
+    <div>
+      <p class="num">05</p>
+      <h3>穿阁入雾 · 一镜到底</h3>
+      <p class="desc">镜头穿过江南楼阁，飞到两山夹峙的水面上，水雾一路变浓。</p>
+      <p class="tags"><span class="tag">30 秒</span><span class="tag">一镜到底</span><span class="tag">风景</span></p>
+    </div>
+  </article>
+
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/mountain.jpg" src="videos/mountain-river.mp4?v=2" aria-label="播放《山间河谷》"></video>
+    </div>
+    <div>
+      <p class="num">06</p>
+      <h3>山间河谷 · 一镜到底</h3>
+      <p class="desc">镜头沿河深入陡山密林，穿过多段雾气。</p>
+      <p class="tags"><span class="tag">30 秒</span><span class="tag">一镜到底</span><span class="tag">风景</span></p>
+    </div>
+  </article>
+
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/titian.jpg" src="videos/titian.mp4" aria-label="播放《梯田晨光·水镜台阶》"></video>
+    </div>
+    <div>
+      <p class="num">07</p>
+      <h3>梯田晨光 · 水镜台阶</h3>
+      <p class="desc">晨光洒在层层水田上，雾气在山谷间流动，水面如镜。</p>
+      <p class="tags"><span class="tag">30 秒</span><span class="tag">一镜到底</span><span class="tag">风景</span></p>
+    </div>
+  </article>
+
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/haian.jpg" src="videos/haian.mp4?v=2" aria-label="播放《退潮海岸·礁石与灯塔》"></video>
+    </div>
+    <div>
+      <p class="num">08</p>
+      <h3>退潮海岸 · 礁石与灯塔</h3>
+      <p class="desc">退潮的礁石与潮汐池，海浪轻拍，灯塔在晨光里守望。</p>
+      <p class="tags"><span class="tag">30 秒</span><span class="tag">一镜到底</span><span class="tag">风景</span></p>
+    </div>
+  </article>
+
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/city.jpg" src="videos/city.mp4" aria-label="播放《城市清晨·林荫大道》"></video>
+    </div>
+    <div>
+      <p class="num">09</p>
+      <h3>城市清晨 · 林荫大道</h3>
+      <p class="desc">晨光穿过树冠洒在大道上，薄雾未散，城市刚醒。</p>
+      <p class="tags"><span class="tag">30 秒</span><span class="tag">一镜到底</span><span class="tag">风景</span></p>
+    </div>
+  </article>
+
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/xihu.jpg" src="videos/xihu.mp4" aria-label="播放《西湖清晨》"></video>
+    </div>
+    <div>
+      <p class="num">10</p>
+      <h3>西湖清晨</h3>
+      <p class="desc">柳堤晨雾，湖面如镜，远山宝塔在霞光里。</p>
+      <p class="tags"><span class="tag">30 秒</span><span class="tag">一镜到底</span><span class="tag">风景</span></p>
+    </div>
+  </article>
+  <article class="film">
+    <div class="screen">
+      <video controls preload="none" poster="posters/yilou-chenguang.jpg" src="videos/yilou-chenguang.mp4" aria-label="播放《一缕晨光》"></video>
+    </div>
+    <div>
+      <p class="num">11</p>
+      <h3>一缕晨光</h3>
+      <p class="desc">一缕晨光唤醒四地：山醒的采药人、湖明的太极老人、海阔的渔民、城起的骑车人。</p>
+      <p class="tags"><span class="tag">120 秒</span><span class="tag">四幕短片</span><span class="tag">旁白</span></p>
+    </div>
+  </article>
+</main>
+<footer>mi works · 由 Muse 协助生成与搭建 · 2026</footer>
+</body>
+</html>
